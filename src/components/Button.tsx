@@ -1,5 +1,6 @@
 import { type ComponentPropsWithoutRef } from "react";
 
+// Discriminated union AND also built-in props
 type ButtonProps = {
    href?: never;
 } & ComponentPropsWithoutRef<'button'>;
@@ -8,6 +9,7 @@ type AnchorProps = {
    href?: string; 
 } & ComponentPropsWithoutRef<'a'>;
 
+// props is AnchorProps is a 'type predicate'
 function isAnchorProps(props: ButtonProps | AnchorProps) : props is AnchorProps {
   return 'href' in props;
 }
